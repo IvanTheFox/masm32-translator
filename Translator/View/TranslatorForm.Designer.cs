@@ -212,7 +212,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(5);
             Name = "TranslatorForm";
-            Text = "Трянслятор (ТЯП и МТ)";
+            Text = "Транслятор (ТЯП и МТ)";
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             flowLayoutPanel1.ResumeLayout(false);

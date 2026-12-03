@@ -10,7 +10,7 @@ namespace Translator.Model
         private static void VerifyMasmInstallation()
         {
             if (!(File.Exists(ML_PATH) && File.Exists(LINK_PATH)))
-                throw new CompiliationException("Не найдены .exe файлы компиляции masm32.");
+                throw new CompilationException("Не найдены .exe файлы компиляции masm32.");
         }
 
         private static (int ExitCode, string Output) RunProcess(
@@ -55,20 +55,20 @@ namespace Translator.Model
             }
             catch (Exception ex)
             {
-                throw new CompiliationException("Ошибка при записи исходного кода во временный .asm файл:\r\n" + ex.Message);
+                throw new CompilationException("Ошибка при записи исходного кода во временный .asm файл:\r\n" + ex.Message);
             }
 
             string mlArgs = $"/c /coff \"{tempAsmFile}\"";
             (int mlExit, string mlOut) = RunProcess(ML_PATH, mlArgs, workingDirectory);
 
             if (mlExit != 0)
-                throw new CompiliationException("Ошибка при сборке с ml.exe:\r\n" + mlOut);
+                throw new CompilationException("Ошибка при сборке с ml.exe:\r\n" + mlOut);
 
             string linkArgs = $"/subsystem:console \"{objFile}\"";
             var (linkExit, linkOut) = RunProcess(LINK_PATH, linkArgs, workingDirectory);
 
             if (linkExit != 0)
-                throw new CompiliationException("Ошибка при сборке с link.exe:\r\n" + linkOut);
+                throw new CompilationException("Ошибка при сборке с link.exe:\r\n" + linkOut);
 
             try
             {
@@ -79,14 +79,14 @@ namespace Translator.Model
             }
             catch (Exception e)
             {
-                throw new CompiliationException("Не удалось очистить временные файлы:\r\n" + e.Message);
+                throw new CompilationException("Не удалось очистить временные файлы:\r\n" + e.Message);
             }
 
             return targetFile;
         }
     }
 
-    public class CompiliationException(string message) : Exception(MSG_PREFIX + message)
+    public class CompilationException(string message) : Exception(MSG_PREFIX + message)
     {
         private const string MSG_PREFIX = "[Ошибка компиляции]: ";
     }

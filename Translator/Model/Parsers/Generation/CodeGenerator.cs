@@ -21,7 +21,7 @@ namespace Translator.Model.Parsers.Generation
             instructions.AppendLine("OutputStr DB 16 DUP (?)");
 
             // Variable declaration
-            Dictionary<string, string> variables = ExtractVaraibles(tokens);
+            Dictionary<string, string> variables = ExtractVariables(tokens);
             foreach (string name in variables.Values)
                 instructions.AppendLine($"{name} DWORD ?");
 
@@ -82,7 +82,7 @@ namespace Translator.Model.Parsers.Generation
             return instructions.ToString();
         }
 
-        public static Dictionary<string, string> ExtractVaraibles(List<Token> tokens)
+        public static Dictionary<string, string> ExtractVariables(List<Token> tokens)
         {
             int varListStart = tokens.FindIndex(0, token => token is KeywordToken k && k.Keyword == KeywordType.Var) + 1;
             int varListEnd = tokens.FindIndex(0, token => token is DelimiterToken d && d.Delimiter == DelimiterType.Colon);

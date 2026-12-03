@@ -64,7 +64,7 @@ namespace Translator.Model
                 Output.Print("Синтаксический анализ завершён успешно! (2/3)");
                 Output.Print("Генерация кода... (2/3)");
                 compiledCode = CodeGenerator.GenerateCode(tokens);
-                Output.Print("Генерация кода заверешена успешно! (3/3)");
+                Output.Print("Генерация кода завершена успешно! (3/3)");
             }
             catch (LexicalException le)
             {
@@ -101,14 +101,14 @@ namespace Translator.Model
             {
                 exePath = MasmCompiler.CompileMasmCode(compiledCode, workingDirectory, fileName);
             }
-            catch (CompiliationException ex)
+            catch (CompilationException ex)
             {
                 throw new AppException("Ошибка во время компиляции:\r\n" + ex.Message);
             }
             if (!File.Exists(exePath))
                 throw new AppException("Итоговый .exe файл был не найден.");
 
-            Output.Print($"Компиляция в {exePath} успеншно завершена!");
+            Output.Print($"Компиляция в {exePath} успешно завершена!");
 
             // Running the exe
             Output.Print($"Запуск {exePath}...");

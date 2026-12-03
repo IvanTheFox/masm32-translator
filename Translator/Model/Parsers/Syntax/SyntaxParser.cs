@@ -77,7 +77,7 @@ namespace Translator.Model.Parsers.Syntax
                 true,
                 top => top is NonTerm n && n.Type == NonTermType.O,
                 inp => inp is VarToken || inp is IntegerToken,
-                "число"
+                ["имя переменной", "число"]
             ),
             new(
                 [
@@ -120,7 +120,7 @@ namespace Translator.Model.Parsers.Syntax
                 true,
                 top => top is NonTerm n && n.Type == NonTermType.T1,
                 inp => inp is KeywordToken k && k.Keyword == KeywordType.Endcase,
-                "ключевое слово ENDCASE"
+                "ключевое слово END_CASE"
             ),
             new(
                 [
@@ -156,7 +156,7 @@ namespace Translator.Model.Parsers.Syntax
                         && (k.Keyword == KeywordType.Read
                             || k.Keyword == KeywordType.Case
                             || k.Keyword == KeywordType.Write)),
-                ["ключевое слово READ", "ключевое слово CASE", "ключевое слово WRITE"]
+                ["имя переменной", "ключевое слово READ", "ключевое слово CASE", "ключевое слово WRITE"]
             ),
             new(
                 [
@@ -169,7 +169,7 @@ namespace Translator.Model.Parsers.Syntax
                         && (k.Keyword == KeywordType.Read
                             || k.Keyword == KeywordType.Case
                             || k.Keyword == KeywordType.Write)),
-                ["ключевое слово READ", "ключевое слово CASE", "ключевое слово WRITE"]
+                ["имя переменной", "ключевое слово READ", "ключевое слово CASE", "ключевое слово WRITE"]
             ),
             new(
                 [
@@ -298,7 +298,7 @@ namespace Translator.Model.Parsers.Syntax
                 true,
                 top => top is KeywordToken k && k.Keyword == KeywordType.Integer,
                 inp => inp is KeywordToken k2 && k2.Keyword == KeywordType.Integer,
-                "число"
+                "ключевое слово INTEGER"
             ),
             new(
                 [],
@@ -312,7 +312,7 @@ namespace Translator.Model.Parsers.Syntax
                 true,
                 top => top is KeywordToken k && k.Keyword == KeywordType.End,
                 inp => inp is KeywordToken k2 && k2.Keyword == KeywordType.End,
-                "Ключевое слово END"
+                "ключевое слово END"
             ),
             new(
                 [],
