@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Translator.Exceptions;
 using Translator.Model.Tokens;
 
 namespace Translator.Model.Parsers.Generation
@@ -12,9 +13,12 @@ namespace Translator.Model.Parsers.Generation
         {
             foreach (string name in _variablesToRead)
             {
+                if (!_variables.TryGetValue(name, out string? varName))
+                    throw new GenerationException($"Переменная {name} не объявлена.");
+
                 instructions.AppendLine("Invoke StdIn, ADDR Buffer, LengthOf Buffer");
                 instructions.AppendLine("Invoke atol, ADDR Buffer");
-                instructions.AppendLine($"mov {_variables[name]}, eax");
+                instructions.AppendLine($"mov {varName}, eax");
             }
         }
     }

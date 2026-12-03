@@ -31,7 +31,7 @@ namespace Translator.Model.Parsers.Generation
                             if (i == 0 ||
                                 (tokens[i - 1] is not VarToken &&
                                 tokens[i - 1] is not IntegerToken &&
-                                !(tokens[i - 1] is DelimiterToken d && d.Delimiter == DelimiterType.LeftBracket)))
+                                !(tokens[i - 1] is DelimiterToken d && d.Delimiter == DelimiterType.RightBracket)))
                                 eq.Add(new EquationToken(EquationTokenType.Negate));
                             // If token is a binary minus
                             else
@@ -105,7 +105,7 @@ namespace Translator.Model.Parsers.Generation
                     maxLevel = level;
             }
 
-            // Sorting in following order: unary minus, devide, rest
+            // Sorting in following order: unary minus, divide, rest
             List<EquationToken> sortedOperators = [];
             for (level = maxLevel; level >= 0; level--)
             {

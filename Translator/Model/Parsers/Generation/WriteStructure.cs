@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using Translator.Model.Tokens;
+using Translator.Exceptions;
 
 namespace Translator.Model.Parsers.Generation
 {
@@ -12,7 +13,10 @@ namespace Translator.Model.Parsers.Generation
         {
             foreach (string name in _variablesToWrite)
             {
-                instructions.AppendLine($"mov eax, {_variables[name]}");
+                if (!_variables.TryGetValue(name, out string? varName))
+                    throw new GenerationException($"Переменная {name} не объявлена.");
+
+                instructions.AppendLine($"mov eax, {varName}");
                 instructions.AppendLine("Invoke dwtoa, eax, ADDR OutputStr");
                 instructions.AppendLine("Invoke StdOut, ADDR OutputStr");
             }

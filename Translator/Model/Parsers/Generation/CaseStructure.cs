@@ -48,6 +48,7 @@ namespace Translator.Model.Parsers.Generation
                 instructions.AppendLine($"je case_{_id}_{i}");
                 i++;
             }
+            instructions.AppendLine($"jmp end_case_{_id}");
             i = 0;
             foreach ((int n, AssignStructure assignment) in _cases)
             {
