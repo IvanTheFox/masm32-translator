@@ -26,8 +26,9 @@ namespace Translator.Model.Parsers.Generation
         public override void GetInstructions(StringBuilder instructions)
         {
             RightOperand.GetInstructions(instructions);
-            instructions.AppendLine("mov ebx, eax");
+            instructions.AppendLine("push eax");
             LeftOperand.GetInstructions(instructions);
+            instructions.AppendLine("pop ebx");
 
             switch (Type)
             {

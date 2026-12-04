@@ -57,7 +57,7 @@ namespace Translator.Model.Parsers.Lexis
                     if (token.Length <= MAX_VAR_NAME_LENGTH)
                         resultList.Add(new VarToken(token));
                     else
-                        throw new LexicalException($"Название переменной {token} первышает допустимую длину ({MAX_VAR_NAME_LENGTH})");
+                        throw new LexicalException($"Название переменной {token} превышает допустимую длину ({MAX_VAR_NAME_LENGTH})");
 
                 else
                     throw new LexicalException($"Некорректное имя переменной {token}. Имя должно состоять только из букв a-z или A-Z");

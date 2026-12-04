@@ -31,7 +31,7 @@ namespace Translator.Model.Parsers.Generation
                             if (i == 0 ||
                                 (tokens[i - 1] is not VarToken &&
                                 tokens[i - 1] is not IntegerToken &&
-                                !(tokens[i - 1] is DelimiterToken d && d.Delimiter == DelimiterType.LeftBracket)))
+                                !(tokens[i - 1] is DelimiterToken d && d.Delimiter == DelimiterType.RightBracket)))
                                 eq.Add(new EquationToken(EquationTokenType.Negate));
                             // If token is a binary minus
                             else
@@ -40,7 +40,7 @@ namespace Translator.Model.Parsers.Generation
                         else
                             eq.Add(new EquationToken(ot.Operator switch
                             {
-                                OperatorType.Divide => EquationTokenType.Devide,
+                                OperatorType.Divide => EquationTokenType.Divide,
                                 _ => EquationTokenType.Add
                             }));
                         break;
@@ -105,7 +105,7 @@ namespace Translator.Model.Parsers.Generation
                     maxLevel = level;
             }
 
-            // Sorting in following order: unary minus, devide, rest
+            // Sorting in following order: unary minus, divide, rest
             List<EquationToken> sortedOperators = [];
             for (level = maxLevel; level >= 0; level--)
             {
@@ -115,7 +115,7 @@ namespace Translator.Model.Parsers.Generation
                             sortedOperators.Add(op);
                 foreach (EquationToken op in operators)
                     if (operatorLevels[op] == level)
-                        if (op.Type == EquationTokenType.Devide)
+                        if (op.Type == EquationTokenType.Divide)
                             sortedOperators.Add(op);
                 foreach (EquationToken op in operators)
                     if (operatorLevels[op] == level)
@@ -208,7 +208,7 @@ namespace Translator.Model.Parsers.Generation
                         Operand = new BinaryOperation(token.Type switch
                         {
                             EquationTokenType.Subtract => BinaryOperation.OperationType.Subtract,
-                            EquationTokenType.Devide => BinaryOperation.OperationType.Divide,
+                            EquationTokenType.Divide => BinaryOperation.OperationType.Divide,
                             _ => BinaryOperation.OperationType.Add,
                         }, leftOperand, rightOperand)
                     });

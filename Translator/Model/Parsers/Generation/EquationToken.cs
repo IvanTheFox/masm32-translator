@@ -14,7 +14,7 @@ namespace Translator.Model.Parsers.Generation
         public bool IsOperator =>
             Type == EquationTokenType.Add ||
             Type == EquationTokenType.Subtract ||
-            Type == EquationTokenType.Devide ||
+            Type == EquationTokenType.Divide ||
             Type == EquationTokenType.Negate;
 
         public string GetVariableName(Dictionary<string, string> variables)
@@ -39,7 +39,7 @@ namespace Translator.Model.Parsers.Generation
         ClosingBracket = 2,
         Add = 3,
         Subtract = 4,
-        Devide = 5,
+        Divide = 5,
         Negate = 6,
         Variable = 7,
         Number = 8,

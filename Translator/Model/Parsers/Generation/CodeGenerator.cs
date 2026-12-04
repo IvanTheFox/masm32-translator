@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Translator.Exceptions;
 using Translator.Model.Tokens;
 
 namespace Translator.Model.Parsers.Generation
@@ -16,12 +17,14 @@ namespace Translator.Model.Parsers.Generation
             instructions.AppendLine("Include c:\\masm32\\include\\masm32.inc");
             instructions.AppendLine("IncludeLib c:\\masm32\\lib\\kernel32.lib");
             instructions.AppendLine("IncludeLib c:\\masm32\\lib\\masm32.lib");
+            instructions.AppendLine(".DATA");
+            instructions.AppendLine("NewLine DB 13, 10, 0");
             instructions.AppendLine(".DATA?");
             instructions.AppendLine("Buffer DB 32 DUP (?)");
             instructions.AppendLine("OutputStr DB 16 DUP (?)");
 
             // Variable declaration
-            Dictionary<string, string> variables = ExtractVaraibles(tokens);
+            Dictionary<string, string> variables = ExtractVariables(tokens);
             foreach (string name in variables.Values)
                 instructions.AppendLine($"{name} DWORD ?");
 
@@ -77,12 +80,14 @@ namespace Translator.Model.Parsers.Generation
             instructions.AppendLine("Start:");
             foreach (IGeneratable structure in structures)
                 structure.GenerateInstructions(instructions);
+            instructions.AppendLine("Invoke StdIn, ADDR Buffer, LengthOf Buffer");
+            instructions.AppendLine("Invoke ExitProcess, 0");
             instructions.AppendLine("End Start");
 
             return instructions.ToString();
         }
 
-        public static Dictionary<string, string> ExtractVaraibles(List<Token> tokens)
+        public static Dictionary<string, string> ExtractVariables(List<Token> tokens)
         {
             int varListStart = tokens.FindIndex(0, token => token is KeywordToken k && k.Keyword == KeywordType.Var) + 1;
             int varListEnd = tokens.FindIndex(0, token => token is DelimiterToken d && d.Delimiter == DelimiterType.Colon);
@@ -90,7 +95,10 @@ namespace Translator.Model.Parsers.Generation
             Dictionary<string, string> variables = [];
             for (int i = varListStart, j = 0; i < varListEnd; i++, j++)
                 if (tokens[i] is VarToken v)
-                    variables.Add(v.Lexeme, $"var_{j}");
+                    if (!variables.ContainsKey(v.Lexeme))
+                        variables.Add(v.Lexeme, $"var_{j}");
+                    else
+                        throw new GenerationException($"Множественное объявление переменной {v.Lexeme}");
 
             return variables;
         }

@@ -1,5 +1,7 @@
-﻿using Translator.Model.Tokens;
-using System.Text;
+﻿using System.Text;
+using System.Xml.Linq;
+using Translator.Exceptions;
+using Translator.Model.Tokens;
 
 namespace Translator.Model.Parsers.Generation
 {
@@ -11,8 +13,8 @@ namespace Translator.Model.Parsers.Generation
         
         public AssignStructure(List<Token> tokens, Dictionary<string, string> variables)
         {
-            if (tokens.Count < 4 || tokens[0] is not VarToken assignTarget)
-                throw new Exception();
+            if (tokens.Count < 3 || tokens[0] is not VarToken assignTarget)
+                throw new GenerationException("Обнаружено некорректное присвоение");
 
             _assignTarget = assignTarget;
             _expression = new ExpressionStructure(tokens.GetRange(2, tokens.Count - 2), variables);
@@ -21,6 +23,9 @@ namespace Translator.Model.Parsers.Generation
 
         public void GenerateInstructions(StringBuilder instructions)
         {
+            if (!_variables.ContainsKey(_assignTarget.Lexeme))
+                throw new GenerationException($"Неизвестая переменная {_assignTarget.Lexeme}");
+
             _expression.GenerateInstructions(instructions);
             instructions.AppendLine($"mov {_variables[_assignTarget.Lexeme]}, eax");
         }
