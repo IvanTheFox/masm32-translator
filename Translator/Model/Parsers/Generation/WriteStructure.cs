@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using Translator.Exceptions;
 using Translator.Model.Tokens;
+using Translator.Exceptions;
 
 namespace Translator.Model.Parsers.Generation
 {
