@@ -32,9 +32,9 @@ namespace Translator.Exceptions
                     message += $"Ожидалось {expectedInputs[0]}";
                 else
                 {
-                    message += $"Ожидалось одно из: ";
-                    foreach (string s in expectedInputs)
-                        message += s.ToString() + " ";
+                    message += $"Ожидалось одно из: {expectedInputs[0]}";
+                    for (int i = 1; i < expectedInputs.Count; i++)
+                        message += $", {expectedInputs[i]}";
                 }
             }
             else

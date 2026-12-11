@@ -52,6 +52,7 @@ namespace Translator.Model
             
             // Translating into masm32 code
             string compiledCode;
+            Output.Clear();
             Output.Print("Запуск транслирования...");
             int startTime = Environment.TickCount;
             try

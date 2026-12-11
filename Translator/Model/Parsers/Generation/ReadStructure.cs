@@ -18,7 +18,7 @@ namespace Translator.Model.Parsers.Generation
                 
                 instructions.AppendLine("Invoke StdIn, ADDR Buffer, LengthOf Buffer");
                 instructions.AppendLine("Invoke atol, ADDR Buffer");
-                instructions.AppendLine($"mov {varName}, eax");
+                instructions.AppendLine($"mov {_variables[name]}, eax");
             }
         }
     }

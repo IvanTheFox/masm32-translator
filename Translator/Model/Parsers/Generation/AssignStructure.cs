@@ -27,7 +27,7 @@ namespace Translator.Model.Parsers.Generation
                 throw new GenerationException($"Неизвестая переменная {_assignTarget.Lexeme}");
 
             _expression.GenerateInstructions(instructions);
-            instructions.AppendLine($"mov {targetName}, eax");
+            instructions.AppendLine($"mov {_variables[_assignTarget.Lexeme]}, eax");
         }
     }
 }
